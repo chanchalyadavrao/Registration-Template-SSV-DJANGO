@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | New Experience</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static '/app/home.css' %}">
+</head>
+<body>
+
+    <!-- Background Animated Shapes -->
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+    <div class="background-shape shape-3"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <!-- Logo / Brand -->
+            <div class="logo">
+                <i class="fa-solid fa-bolt"></i> PRO<span>LAUNCH</span>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content">
+                <h5>WE ARE LAUNCHING SOON</h5>
+                <h1>Something <span class="highlight">Extraordinary</span> Is Coming</h1>
+                <p>We are building the future of digital interaction. Join the waitlist to get exclusive early access when we go live.</p>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+            </div>
+
+            <!-- Newsletter Form -->
+            <form class="newsletter">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit">Notify Me <i class="fa-regular fa-paper-plane"></i></button>
+            </form>
+
+            <!-- Social Icons -->
+            <div class="socials">
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://www.instagram.com/chintu.namwal?igsh=MXdwYWlqbDZhZDY3Nw=="><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/chanchal-yadav-40a3a5293/"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+            
+            <footer>
+                &copy; 2024 ProLaunch Inc. All rights reserved | Design by Chanchal yadav.
+            </footer>
+        </div>
+    </div>
+
+    <!-- Simple Script for Countdown Logic -->
+    <script>
+        // Set the date we're counting down to (10 days from now)
+        const countDownDate = new Date().getTime() + (10 * 24 * 60 * 60 * 1000);
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelector(".countdown").innerHTML = "LAUNCHED!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

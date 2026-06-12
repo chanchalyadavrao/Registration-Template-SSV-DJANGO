@@ -1,0 +1,240 @@
+/* --- Reset & Variables --- */
+:root {
+    --bg-color: #0f0c29;
+    --primary-color: #764ba2;
+    --accent-color: #6dd5fa;
+    --text-white: #ffffff;
+    --text-gray: #e0e0e0;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-white);
+    height: 100vh;
+    overflow: hidden; /* Prevents scrollbars from animations */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* --- Animated Background Blobs --- */
+.background-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    animation: float 10s infinite alternate;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(45deg, #ff00cc, #333399);
+    top: -10%;
+    left: -10%;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    bottom: -5%;
+    right: -5%;
+    animation-delay: 2s;
+}
+
+.shape-3 {
+    width: 200px;
+    height: 200px;
+    background: #764ba2;
+    top: 40%;
+    left: 40%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(30px, 50px) rotate(20deg); }
+}
+
+/* --- Glassmorphism Card --- */
+.container {
+    z-index: 10;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Typography --- */
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+.logo i { color: #fff; }
+
+h5 {
+    color: var(--accent-color);
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.highlight {
+    background: -webkit-linear-gradient(0deg, #6dd5fa, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: var(--text-gray);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* --- Countdown Timer --- */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 10px;
+    min-width: 70px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.time-box span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums; /* Keeps numbers same width */
+}
+
+.time-box small {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-top: 5px;
+}
+
+/* --- Input Form --- */
+.newsletter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+input[type="email"] {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    outline: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+input[type="email"]:focus {
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+button {
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(90deg, #6dd5fa, #6dd5fa);
+    background: #333;
+    background: linear-gradient(to right, #6dd5fa, #2980b9);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(109, 213, 250, 0.4);
+}
+
+/* --- Footer & Socials --- */
+.socials {
+    margin-bottom: 1.5rem;
+}
+
+.socials a {
+    color: var(--text-gray);
+    font-size: 1.2rem;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.socials a:hover {
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+footer {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+    h1 { font-size: 2rem; }
+    .glass-card { padding: 2rem 1.5rem; }
+    .countdown { gap: 0.5rem; }
+    .time-box { min-width: 50px; padding: 5px; }
+    .time-box span { font-size: 1rem; }
+    .time-box small { font-size: 0.6rem; }
+    .newsletter { flex-direction: column; }
+    button { width: 100%; }
+}
